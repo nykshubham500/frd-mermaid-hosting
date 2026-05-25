@@ -1,0 +1,9 @@
+flowchart LR
+    A[Cell with type:ref\ne.g. location, inverter_name] --> B{Value exists in\nrefTab rows?}
+    B -- Yes --> C[Render normally\nwith link arrow icon]
+    B -- No --> D[Render ⚠ orphan warning\nin red with alert icon]
+    B -- Empty --> E[Show —]
+
+    F[Edit mode\ndouble-click ref cell] --> G[Show dropdown\nof current refTab values]
+    G --> H[User selects valid value]
+    H --> I[Save to row\nLog to change log + timeline]

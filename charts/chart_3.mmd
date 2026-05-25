@@ -1,0 +1,20 @@
+flowchart TD
+    A["User clicks Change Status<br/>(Edit Mode only)"] --> B["Read current state"]
+    B --> C{Decommissioned?}
+    C -- Yes --> D["🔒 Terminal state<br/>No transitions allowed"]
+    C -- No --> E["Show allowed next states"]
+    E --> F["User selects new state"]
+    F --> G["Reason dropdown populates<br/>based on selected state"]
+    G --> H["User picks reason + effective date<br/>notes optional"]
+    H --> I{Reason & date filled?}
+    I -- No --> J["Block — show error"]
+    I -- Yes --> K["Apply new state to row"]
+    K --> L{Location asset going<br/>Inactive or Decommissioned?}
+    L -- Yes --> M["Count active equipment<br/>still under this location"]
+    M --> N{Any active<br/>children?}
+    N -- Yes --> O["⚠ Warning toast<br/>N assets still reference this location"]
+    N -- No --> P["✓ Success"]
+    L -- No --> P
+    K --> Q["Log to asset timeline"]
+    K --> R["Log to global change log"]
+    K --> S["Close modal · Re-render"]

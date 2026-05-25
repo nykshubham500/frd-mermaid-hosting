@@ -1,0 +1,9 @@
+flowchart TD
+    A[User opens Documents tab\nin detail panel] --> B{Drag file onto zone\nor click to upload}
+    B --> C[Select category from\ncontrolled list]
+    C --> D[Categories: Datasheet · FAT/SAT Certificate\nWarranty · AMC Contract\nDrawing · Inspection Report · Other]
+    D --> E[Document stored against asset UUID\nFilename · Category · Size · Uploader · Date]
+    E --> F[Doc upload logged\nto asset timeline]
+    F --> G[Doc card appears\nin document list]
+    G --> H{Delete doc?}
+    H -- Yes --> I[Confirmation required\nRemoved from asset\nTimeline not altered]

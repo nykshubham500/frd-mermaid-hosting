@@ -1,0 +1,14 @@
+graph TD
+    A[Row click\nview or edit mode] --> B[openAssetDetail\nuuid lookup]
+    B --> C[Detail Panel slides in]
+    C --> D{Active tab}
+    D --> E[Attributes\nAll fields rendered by type\nUUID shown at bottom]
+    D --> F[Timeline\nLifecycle events newest-first\nCommissioned · State changes · Doc uploads · Edits]
+    D --> G[Documents\nFiles attached to this asset UUID\nUpload zone + doc cards]
+    D --> H[Related\nLive graph traversal]
+
+    H --> H1{Tab type}
+    H1 -- Inverter --> H2[Parent location\nOEM vendor\nSCBs under this inverter]
+    H1 -- Location --> H3[All equipment\nacross all tabs\nreferencing this location]
+    H1 -- Vendor --> H4[All equipment\nsupplied by this vendor\ngrouped by tab]
+    H1 -- Other --> H5[Parent location\nOEM vendor]

@@ -1,0 +1,10 @@
+flowchart TD
+    A[User clicks + Add Row\nEdit Mode only] --> B[Modal opens\nFields from tab schema]
+    B --> C{Name field\nfilled?}
+    C -- No --> D[Block submit: Name is required]
+    C -- Yes --> E{Name already\nexists in tab?}
+    E -- Yes --> F[Block submit: Name already exists]
+    E -- No --> G[Create row\nuuid assigned\nlifecycle state = active]
+    G --> H[Log commissioning event\nto asset timeline]
+    G --> I[Log to global change log]
+    G --> J[Close modal\nTable re-renders]

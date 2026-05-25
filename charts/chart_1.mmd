@@ -1,0 +1,17 @@
+stateDiagram-v2
+    [*] --> Planned : Asset procured, not yet live
+    Planned --> Active : Commissioned
+    Planned --> Decommissioned : Cancelled / never installed
+
+    Active --> UnderMaintenance : Fault / scheduled PPM
+    Active --> Inactive : Replaced / end of life
+    Active --> Decommissioned : Permanently retired
+
+    UnderMaintenance --> Active : Repaired / returned to service
+    UnderMaintenance --> Inactive : Repair abandoned
+    UnderMaintenance --> Decommissioned : Write-off during maintenance
+
+    Inactive --> Active : Reinstated
+    Inactive --> Decommissioned : Final retirement
+
+    Decommissioned --> [*] : Dead
